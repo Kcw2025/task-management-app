@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Task App</title>
+  </head>
+  <body>
+    <h1>Task List</h1>
+
+    <form action="/add" method="post">
+      <input type="text" name="title" placeholder="New task" required />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul>
+      <li th:each="task : ${tasks}">
+        <span th:text="${task.title}"></span>
+        <a th:href="@{/delete/{id}(id=${task.id})}">Delete</a>
+      </li>
+    </ul>
+  </body>
+</html>
